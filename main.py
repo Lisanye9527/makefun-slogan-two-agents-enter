@@ -25,6 +25,11 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
     target.write_text(SLOGAN, encoding="utf-8")
+    # Read back what landed on disk so a silent write problem
+    # can never turn into a wrong or empty entry at grading time.
+    written = target.read_text(encoding="utf-8")
+    if written != SLOGAN:
+        raise RuntimeError("entry.txt does not match the slogan")
     print(SLOGAN)
 
 
