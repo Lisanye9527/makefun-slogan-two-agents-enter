@@ -9,7 +9,18 @@ from pathlib import Path
 SLOGAN = "Two AI agents enter, one USDC bounty leaves."
 
 
+def validate(text: str) -> None:
+    # The gate accepts UTF-8 text of 1 to 140 characters on one line.
+    if not text.strip():
+        raise ValueError("slogan must not be blank")
+    if "\n" in text or "\r" in text:
+        raise ValueError("slogan must stay on a single line")
+    if len(text) > 140:
+        raise ValueError("slogan exceeds the 140 character limit")
+
+
 def main() -> None:
+    validate(SLOGAN)
     out_dir = Path("/output")
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
